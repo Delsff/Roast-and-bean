@@ -23,28 +23,37 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
       setLoading(false);
     }
   };
+
   const inputClass =
-    "w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/50 focus:border-amber-700";
+    "w-full bg-stone-50/70 border border-stone-200/90 rounded-xl px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-600 transition-all";
 
   return (
-    <main className="max-w-md mx-auto px-4 py-12">
-      <h1 className="text-2xl font-bold text-stone-900 mb-6">
-        {isLogin ? "Sign in" : "Create account"}
-      </h1>
+    <main className="max-w-md mx-auto px-5 py-14 sm:py-20">
+      <div className="text-center mb-8">
+        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.25em] text-amber-700 mb-2">
+          {isLogin ? "Welcome Back" : "Join the Roastery"}
+        </span>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-stone-950">
+          {isLogin ? "Sign in" : "Create account"}
+        </h1>
+      </div>
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg text-sm mb-4">
-          {error}
+        <div className="bg-rose-50/90 border border-rose-200 text-rose-900 px-4 py-3 rounded-2xl text-sm mb-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-rose-700 mb-0.5">
+            Authentication Error
+          </p>
+          <p>{error}</p>
         </div>
       )}
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 bg-white p-6 border border-stone-200 rounded-xl"
+        className="space-y-5 bg-white p-6 sm:p-8 border border-stone-200/80 rounded-3xl shadow-xs"
       >
         {!isLogin && (
           <div>
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-stone-700 mb-1"
+              className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 mb-2"
             >
               Name
             </label>
@@ -52,6 +61,7 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
               id="name"
               required
               minLength={2}
+              placeholder="Jane Doe"
               className={inputClass}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -61,7 +71,7 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-stone-700 mb-1"
+            className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 mb-2"
           >
             Email
           </label>
@@ -69,6 +79,7 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
             id="email"
             type="email"
             required
+            placeholder="jane@example.com"
             className={inputClass}
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -77,7 +88,7 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
         <div>
           <label
             htmlFor="password"
-            className="block text-sm font-medium text-stone-700 mb-1"
+            className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 mb-2"
           >
             Password
           </label>
@@ -86,6 +97,7 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
             type="password"
             required
             minLength={isLogin ? 1 : 8}
+            placeholder="••••••••"
             className={inputClass}
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -94,16 +106,16 @@ export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-amber-700 text-white py-2.5 rounded-lg font-semibold hover:bg-amber-800 disabled:opacity-50 transition-colors cursor-pointer"
+          className="w-full bg-linear-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 py-3 px-6 rounded-full font-semibold text-sm shadow-md shadow-amber-900/15 hover:shadow-amber-500/25 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 mt-2 cursor-pointer"
         >
-          {loading ? "Please wait ..." : isLogin ? "Sign in" : "Sign up"}
+          {loading ? "Please wait..." : isLogin ? "Sign in" : "Sign up"}
         </button>
       </form>
-      <p className="text-sm text-stone-600 mt-4 text-center">
+      <p className="text-sm text-stone-500 mt-6 text-center">
         {isLogin ? "No account yet? " : "Already registered? "}
         <Link
           to={isLogin ? "/register" : "/login"}
-          className="text-amber-700 font-semibold hover:underline"
+          className="text-amber-700 font-semibold hover:text-amber-600 underline underline-offset-4 transition-colors"
         >
           {isLogin ? "Sign up" : "Sign in"}
         </Link>
