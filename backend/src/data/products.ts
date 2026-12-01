@@ -105,7 +105,7 @@ export const products: Product[] = [
     price: 1200,
     category: "accessories",
     imageUrl:
-      "https://unsplash.com/photos/a-coffee-cup-being-poured-into-a-white-cup-pAG_fqtEBzw",
+      "https://images.unsplash.com/photo-1783206695207-aa4deabafa7b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -116,7 +116,7 @@ export const products: Product[] = [
     price: 2100,
     category: "accessories",
     imageUrl:
-      "https://unsplash.com/photos/a-coffee-maker-on-a-table-tVeVHHWCfHM",
+      "https://plus.unsplash.com/premium_photo-1667425508805-76a2c91cfff1?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -127,7 +127,7 @@ export const products: Product[] = [
     price: 1800,
     category: "accessories",
     imageUrl:
-      "https://unsplash.com/photos/barista-tamping-coffee-grounds-on-a-scale-khlFNIH8X6k",
+      "https://images.unsplash.com/photo-1518757944516-6f13049afe50?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -138,7 +138,7 @@ export const products: Product[] = [
     price: 900,
     category: "accessories",
     imageUrl:
-      "https://unsplash.com/photos/a-coffee-cup-sitting-on-top-of-a-wooden-table-5sEk3ZSnbfE",
+      "https://images.unsplash.com/photo-1681876838779-8453972c63f6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -149,7 +149,7 @@ export const products: Product[] = [
     price: 6500,
     category: "equipment",
     imageUrl:
-      "https://unsplash.com/photos/black-ceramic-bowl-on-brown-wooden-box-lHD0fGARGuM",
+      "https://images.unsplash.com/photo-1461988279488-1dac181a78f9?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -160,7 +160,7 @@ export const products: Product[] = [
     price: 3200,
     category: "equipment",
     imageUrl:
-      "https://unsplash.com/photos/brown-and-black-coffee-grinder-2AWQLHn7VLI",
+      "https://images.unsplash.com/photo-1573066380308-24ff4c273dbc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -171,7 +171,7 @@ export const products: Product[] = [
     price: 2400,
     category: "equipment",
     imageUrl:
-      "https://unsplash.com/photos/a-pitcher-of-liquid-sitting-on-top-of-a-table-flrcFG0rvZU",
+      "https://images.unsplash.com/photo-1639906512494-dd4a536abc4e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: true,
   },
   {
@@ -182,7 +182,7 @@ export const products: Product[] = [
     price: 18900,
     category: "equipment",
     imageUrl:
-      "https://unsplash.com/photos/espresso-machine-brewing-coffee-into-two-cups-KSc3O-Vu628",
+      "https://plus.unsplash.com/premium_photo-1752938273607-b1e2804f0fa0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     inStock: false,
   },
 ];
