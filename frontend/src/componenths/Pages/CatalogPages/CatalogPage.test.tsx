@@ -72,7 +72,11 @@ describe("CatalogPage", () => {
   it("shows all products", () => {
     renderCatalog();
     expect(visibleNames()).toHaveLength(4);
-    expect(screen.getByText("4 products")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        (_, el) => el?.tagName === "P" && el.textContent === "4 products",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("filters by search query, ignoring case and whitespace", async () => {
