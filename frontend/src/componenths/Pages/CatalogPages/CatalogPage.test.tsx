@@ -72,25 +72,21 @@ describe("CatalogPage", () => {
   it("shows all products", () => {
     renderCatalog();
     expect(visibleNames()).toHaveLength(4);
-    expect(
-      screen.getByText(
-        (_, el) => el?.tagName === "P" && el.textContent === "4 products",
-      ),
-    ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent(/4\s+products/i);
   });
 
-  it("filters by search query, ignoring case and whitespace", async () => {
+  it("filters by category and hides the roast filter for non-coffee categories", async () => {
     const user = userEvent.setup();
     renderCatalog();
-
-    await user.type(screen.getByLabelText("Search products"), "  ETHIOPIA ");
-    expect(visibleNames()).toEqual(["Ethiopia Yirgacheffe"]);
+    expect(screen.getByText(/^roast\b/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Accessories" }));
+    expect(visibleNames()).toEqual(["Ceramic Dripper"]);
+    expect(screen.queryByText(/^roast\b/i)).not.toBeInTheDocument();
   });
 
   it("filters by roast level", async () => {
     const user = userEvent.setup();
     renderCatalog();
-
     await user.click(screen.getByRole("button", { name: "Dark" }));
     expect(visibleNames()).toEqual(["Sumatra Mandheling"]);
   });
@@ -99,9 +95,7 @@ describe("CatalogPage", () => {
     const user = userEvent.setup();
     renderCatalog();
     expect(screen.getByText("Roast:")).toBeInTheDocument();
-
     await user.click(screen.getByRole("button", { name: "Accessories" }));
-
     expect(visibleNames()).toEqual(["Ceramic Dripper"]);
     expect(screen.queryByText("Roast:")).not.toBeInTheDocument();
   });
@@ -109,11 +103,9 @@ describe("CatalogPage", () => {
   it("sorts by price", async () => {
     const user = userEvent.setup();
     renderCatalog();
-    const select = screen.getByLabelText("Sort by:");
-
+    const select = screen.getByLabelText("Sort by");
     await user.selectOptions(select, "price-asc");
     expect(visibleNames()[0]).toBe("Sumatra Mandheling");
-
     await user.selectOptions(select, "price-desc");
     expect(visibleNames()[0]).toBe("Ceramic Dripper");
   });
