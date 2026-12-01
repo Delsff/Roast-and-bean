@@ -3,7 +3,6 @@ import { prisma } from "../db";
 import { asyncHandler } from "../middleware/asyncHandler";
 import { requireAdmin } from "../middleware/auth";
 import { validate } from "../middleware/validate";
-import { products } from "../data/products";
 import { HttpError } from "../middleware/errorHandler";
 import {
   createProductSchema,

@@ -97,4 +97,92 @@ export const products: Product[] = [
       "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=600&auto=format&fit=crop",
     inStock: true,
   },
+  {
+    id: "9",
+    name: "Ceramic Pour-Over Dripper",
+    description:
+      "Hand-glazed ceramic V60-style dripper for a clean, bright cup. Fits most mugs and carafes.",
+    price: 1200,
+    category: "accessories",
+    imageUrl:
+      "https://unsplash.com/photos/a-coffee-cup-being-poured-into-a-white-cup-pAG_fqtEBzw",
+    inStock: true,
+  },
+  {
+    id: "10",
+    name: "Gooseneck Kettle 0.8L",
+    description:
+      "Stainless steel kettle with a precise, slow-pour spout for even extraction.",
+    price: 2100,
+    category: "accessories",
+    imageUrl:
+      "https://unsplash.com/photos/a-coffee-maker-on-a-table-tVeVHHWCfHM",
+    inStock: true,
+  },
+  {
+    id: "11",
+    name: "Digital Coffee Scale",
+    description:
+      "0.1 g precision scale with built-in timer. Essential for repeatable brews.",
+    price: 1800,
+    category: "accessories",
+    imageUrl:
+      "https://unsplash.com/photos/barista-tamping-coffee-grounds-on-a-scale-khlFNIH8X6k",
+    inStock: true,
+  },
+  {
+    id: "12",
+    name: "Insulated Travel Mug 350ml",
+    description:
+      "Double-wall vacuum mug that keeps drinks hot for 6 hours. Leak-proof lid.",
+    price: 900,
+    category: "accessories",
+    imageUrl:
+      "https://unsplash.com/photos/a-coffee-cup-sitting-on-top-of-a-wooden-table-5sEk3ZSnbfE",
+    inStock: true,
+  },
+  {
+    id: "13",
+    name: "Burr Coffee Grinder",
+    description:
+      "Conical burr grinder with 30 grind settings, from espresso fine to French press coarse.",
+    price: 6500,
+    category: "equipment",
+    imageUrl:
+      "https://unsplash.com/photos/black-ceramic-bowl-on-brown-wooden-box-lHD0fGARGuM",
+    inStock: true,
+  },
+  {
+    id: "14",
+    name: "Manual Hand Grinder",
+    description:
+      "Compact portable grinder with steel burrs. Perfect for travel and camping.",
+    price: 3200,
+    category: "equipment",
+    imageUrl:
+      "https://unsplash.com/photos/brown-and-black-coffee-grinder-2AWQLHn7VLI",
+    inStock: true,
+  },
+  {
+    id: "15",
+    name: "French Press 1L",
+    description:
+      "Borosilicate glass carafe with a stainless steel frame and fine mesh filter.",
+    price: 2400,
+    category: "equipment",
+    imageUrl:
+      "https://unsplash.com/photos/a-pitcher-of-liquid-sitting-on-top-of-a-table-flrcFG0rvZU",
+    inStock: true,
+  },
+  {
+    id: "16",
+    name: "Espresso Machine 15 Bar",
+    description:
+      "Semi-automatic espresso machine with steam wand for milk drinks. Heats up in 40 seconds.",
+    price: 18900,
+    category: "equipment",
+    imageUrl:
+      "https://unsplash.com/photos/espresso-machine-brewing-coffee-into-two-cups-KSc3O-Vu628",
+    inStock: false,
+  },
 ];
