@@ -74,32 +74,26 @@ describe("CatalogPage", () => {
     expect(visibleNames()).toHaveLength(4);
     expect(document.body).toHaveTextContent(/4\s+products/i);
   });
-
-  it("filters by category and hides the roast filter for non-coffee categories", async () => {
+  it("filters by search query, ignoring case and whitespace", async () => {
     const user = userEvent.setup();
     renderCatalog();
-    expect(screen.getByText(/^roast\b/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Accessories" }));
-    expect(visibleNames()).toEqual(["Ceramic Dripper"]);
-    expect(screen.queryByText(/^roast\b/i)).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText("Search products"), "  ETHIOPIA ");
+    expect(visibleNames()).toEqual(["Ethiopia Yirgacheffe"]);
   });
-
   it("filters by roast level", async () => {
     const user = userEvent.setup();
     renderCatalog();
     await user.click(screen.getByRole("button", { name: "Dark" }));
     expect(visibleNames()).toEqual(["Sumatra Mandheling"]);
   });
-
   it("filters by category and hides the roast filter for non-coffee categories", async () => {
     const user = userEvent.setup();
     renderCatalog();
-    expect(screen.getByText("Roast:")).toBeInTheDocument();
+    expect(screen.getByText("Roast")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Accessories" }));
     expect(visibleNames()).toEqual(["Ceramic Dripper"]);
-    expect(screen.queryByText("Roast:")).not.toBeInTheDocument();
+    expect(screen.queryByText("Roast")).not.toBeInTheDocument();
   });
-
   it("sorts by price", async () => {
     const user = userEvent.setup();
     renderCatalog();
@@ -109,14 +103,11 @@ describe("CatalogPage", () => {
     await user.selectOptions(select, "price-desc");
     expect(visibleNames()[0]).toBe("Ceramic Dripper");
   });
-
   it("shows an empty state and resets the filters", async () => {
     const user = userEvent.setup();
     renderCatalog();
-
     await user.type(screen.getByLabelText("Search products"), "zzzz");
     expect(screen.getByText(/no products found/i)).toBeInTheDocument();
-
     await user.click(screen.getByRole("button", { name: "Reset Filters" }));
     expect(visibleNames()).toHaveLength(4);
   });
