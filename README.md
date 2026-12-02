@@ -160,4 +160,4 @@ cd frontend && npm test
 
 ## Screenshots
 
-<img width="1885" height="898" alt="Снимок экрана 2026-11-21 181014" src="https://github.com/user-attachments/assets/e6f2596c-5cea-4457-9369-fc2ff3fc89c0" />
+<img width="1892" height="1006" alt="roastandbean" src="https://github.com/user-attachments/assets/42ea52df-4366-4494-9523-b773c1b77156" />
