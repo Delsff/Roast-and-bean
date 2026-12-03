@@ -85,8 +85,6 @@ describe("POST /api/products", () => {
 describe("PATCH /api/products/:id", () => {
   it("updates only the given fields and keeps the rest", async () => {
     const admin = await createUser("admin");
-
-    // p3 лежит с inStock = false: частичное обновление не должно вернуть true
     const res = await request(app)
       .patch("/api/products/p3")
       .set(bearer(admin.token))
